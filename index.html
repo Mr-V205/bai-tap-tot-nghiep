@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHIMHAY — Đặt Vé Xem Phim Trực Tuyến Hàng Đầu Việt Nam</title>
+  <meta name="description" content="Trải nghiệm đặt vé xem phim trực tuyến cực nhanh tại PhimHay. Xem lịch chiếu, chọn ghế ngồi VIP, đặt combo bắp nước tiện lợi và nhận vé điện tử tức thì.">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo" id="navLogo" onclick="goHome()">PHIM<span>HAY</span></div>
+    <ul class="nav-links">
+      <li><a class="active" onclick="filterGenreNav('all', this)">Trang Chủ</a></li>
+      <li><a onclick="filterGenreNav('action', this)">Phim Hành Động</a></li>
+      <li><a onclick="filterGenreNav('scifi', this)">Khoa Học Viễn Tưởng</a></li>
+      <li><a onclick="scrollToCinemas()">Rạp Chiếu</a></li>
+      <li><a onclick="openVipModal()">Khuyến Mãi</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm phim, rạp..." oninput="handleSearch(this.value)">
+      </div>
+      <button class="btn-login" id="navLoginBtn" onclick="openLoginModal()">Đăng Nhập</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="hero-bg-img" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-badge">🔴 Đang Chiếu Tại Rạp</div>
+      <h1 class="hero-title" id="heroTitle">DUNE<br><span>PART TWO</span></h1>
+      <div class="hero-meta" id="heroMeta">
+        <span class="star-rating">★ 8.5</span>
+        <span class="tag">2024</span>
+        <span class="tag">2h 46m</span>
+        <span class="tag">Sci-Fi</span>
+        <span class="tag">PG-13</span>
+      </div>
+      <p class="hero-desc" id="heroDesc">Paul Atreides liên minh với người Fremen trong cuộc hành trình phục thù những kẻ đã tiêu diệt gia đình anh. Một sử thi vũ trụ hùng tráng về quyền lực, tình yêu và số phận.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" id="heroOrderBtn" onclick="openBookingFromHero()">🎬 Đặt Vé Ngay</button>
+        <button class="btn-secondary" id="heroTrailerBtn" onclick="openTrailerFromHero()">▶ Xem Trailer</button>
+      </div>
+    </div>
+    <div class="hero-posters" id="heroPosters">
+      <!-- Generated dynamically in app.js -->
+    </div>
+  </header>
+
+  <!-- GENRES BAR -->
+  <section style="padding-bottom:0" aria-label="Genre Filter">
+    <div class="genre-bar" id="genreBar">
+      <button class="genre-btn active" onclick="filterGenre(this,'all')">Tất Cả</button>
+      <button class="genre-btn" onclick="filterGenre(this,'action')">Hành Động</button>
+      <button class="genre-btn" onclick="filterGenre(this,'scifi')">Khoa Học</button>
+      <button class="genre-btn" onclick="filterGenre(this,'drama')">Chính Kịch</button>
+      <button class="genre-btn" onclick="filterGenre(this,'horror')">Kinh Dị</button>
+      <button class="genre-btn" onclick="filterGenre(this,'comedy')">Hài</button>
+      <button class="genre-btn" onclick="filterGenre(this,'animation')">Hoạt Hình</button>
+    </div>
+  </section>
+
+  <!-- NOW PLAYING -->
+  <section id="nowPlayingSection">
+    <div class="sec-hd">
+      <h2 class="sec-title">Đang Chiếu</h2>
+      <div class="see-all" onclick="showAllMovies()">Xem Tất Cả →</div>
+    </div>
+    <div class="mov-row" id="nowPlaying"></div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section style="padding-top:0" id="comingSoonSection">
+    <div class="sec-hd">
+      <h2 class="sec-title">Sắp Ra Mắt</h2>
+      <div class="see-all" onclick="showAllComingSoon()">Xem Tất Cả →</div>
+    </div>
+    <div class="mov-row" id="comingSoon"></div>
+  </section>
+
+  <!-- CINEMAS -->
+  <section style="padding-top:0" id="cinemasSection">
+    <div class="sec-hd">
+      <h2 class="sec-title">Hệ Thống Rạp</h2>
+      <div class="see-all" onclick="scrollToCinemas()">Xem Bản Đồ →</div>
+    </div>
+    <div class="cinema-grid" id="cinemaGrid">
+      <div class="cinema-card" onclick="selectCinemaCard('CGV Vincom Nguyễn Chí Thanh')">
+        <div class="cinema-icon">🎭</div>
+        <div>
+          <div class="cinema-name">CGV Vincom Nguyễn Chí Thanh</div>
+          <div class="cinema-addr">Vincom Center, 54A Nguyễn Chí Thanh, Đống Đa, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag imax">IMAX</span><span class="c-tag">4DX</span><span class="c-tag">Dolby</span></div>
+        </div>
+      </div>
+      <div class="cinema-card" onclick="selectCinemaCard('Lotte Cinema West Lake')">
+        <div class="cinema-icon">🎬</div>
+        <div>
+          <div class="cinema-name">Lotte Cinema West Lake</div>
+          <div class="cinema-addr">Lotte Mall West Lake, 272 Võ Chí Công, Tây Hồ, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag">3D</span><span class="c-tag">Premium</span><span class="c-tag">Recliner</span></div>
+        </div>
+      </div>
+      <div class="cinema-card" onclick="selectCinemaCard('BHD Star Vincom Phạm Ngọc Thạch')">
+        <div class="cinema-icon">🏟️</div>
+        <div>
+          <div class="cinema-name">BHD Star Vincom Phạm Ngọc Thạch</div>
+          <div class="cinema-addr">Vincom Center, 2 Phạm Ngọc Thạch, Đống Đa, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag imax">IMAX</span><span class="c-tag">ScreenX</span></div>
+        </div>
+      </div>
+      <div class="cinema-card" onclick="selectCinemaCard('Trung Tâm Chiếu Phim Quốc Gia')">
+        <div class="cinema-icon">🎪</div>
+        <div>
+          <div class="cinema-name">Trung Tâm Chiếu Phim Quốc Gia</div>
+          <div class="cinema-addr">87 Láng Hạ, Thành Công, Ba Đình, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag">3D</span><span class="c-tag">4K</span></div>
+        </div>
+      </div>
+      <div class="cinema-card" onclick="selectCinemaCard('Beta Cinema Mỹ Đình')">
+        <div class="cinema-icon">🎦</div>
+        <div>
+          <div class="cinema-name">Beta Cinema Mỹ Đình</div>
+          <div class="cinema-addr">Tòa nhà Golden Palace, Mễ Trì, Nam Từ Liêm, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag">2D</span><span class="c-tag">3D</span><span class="c-tag">Dolby</span></div>
+        </div>
+      </div>
+      <div class="cinema-card" onclick="selectCinemaCard('CGV Aeon Mall Hà Đông')">
+        <div class="cinema-icon">✨</div>
+        <div>
+          <div class="cinema-name">CGV Aeon Mall Hà Đông</div>
+          <div class="cinema-addr">Tầng 3, Aeon Mall Hà Đông, Dương Nội, Hà Đông, Hà Nội</div>
+          <div class="cinema-tags"><span class="c-tag">3D</span><span class="c-tag">Premium</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="promo">
+    <div class="promo-left">
+      <h2>THÀNH VIÊN<br>VIP — ƯU ĐÃI LỚN</h2>
+      <p>Giảm 30% tất cả vé, ưu tiên đặt chỗ, nước uống miễn phí mỗi lần xem và nhiều đặc quyền độc quyền khác.</p>
+    </div>
+    <div class="promo-right">
+      <div class="promo-price">79K</div>
+      <div class="promo-per">/ tháng</div>
+      <button class="btn-pay" id="promoSubscribeBtn" style="width:auto;padding:12px 32px" onclick="openVipModal()">Đăng Ký VIP</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-logo">PHIM<span>HAY</span></div>
+    <div class="ft-links">
+      <a href="#" onclick="alert('PhimHay - Hệ thống rạp chiếu phim hàng đầu.')">Về Chúng Tôi</a>
+      <a href="#" onclick="alert('Liên hệ hỗ trợ: 1900 1234 hoặc support@phimhay.vn')">Liên Hệ</a>
+      <a href="#" onclick="alert('Điều khoản dịch vụ và chính sách đặt vé của PhimHay.')">Điều Khoản</a>
+      <a href="#" onclick="alert('Chính sách bảo mật thông tin cá nhân khách hàng.')">Bảo Mật</a>
+    </div>
+    <div class="ft-copy">© 2026 PhimHay Vietnam. Bản quyền được bảo lưu.</div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-bg" id="modalBg" onclick="handleBgClick(event)">
+    <div class="bk-modal" id="bkModal">
+      <button class="bk-close" onclick="closeModal()" aria-label="Đóng">✕</button>
+
+      <!-- STEPS BAR -->
+      <div class="steps-bar">
+        <div class="step active" id="stp1"><div class="step-num">1</div><span>Chọn Suất</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="stp2"><div class="step-num">2</div><span>Chọn Ghế</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="stp3"><div class="step-num">3</div><span>Thanh Toán</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="stp4"><div class="step-num">✓</div><span>Xác Nhận</span></div>
+      </div>
+
+      <div class="bk-body">
+        <!-- PANEL 1 - MOVIE & SESSION SELECT -->
+        <div class="step-panel show" id="panel1">
+          <div class="movie-detail">
+            <div class="detail-poster"><img id="detailImg" src="" alt="Poster phim chi tiết" onerror="this.style.display='none'"></div>
+            <div class="detail-info">
+              <h2 id="detailTitle"></h2>
+              <div class="detail-meta" id="detailMeta"></div>
+              <p class="detail-desc" id="detailDesc"></p>
+              <div class="detail-cast" id="detailCast"></div>
+            </div>
+          </div>
+          <div class="step-section-title">Chọn Ngày Chiếu</div>
+          <div class="st-date-row" id="dateRow"></div>
+          <div class="step-section-title" style="margin-top:20px;">Chọn Suất Chiếu Theo Rạp</div>
+          <div class="showtime-grid" id="showtimeGrid"></div>
+          <div class="step-nav">
+            <div></div>
+            <button class="btn-next" id="btn1" onclick="goStep(2)" disabled>Tiếp Theo →</button>
+          </div>
+        </div>
+
+        <!-- PANEL 2 - SEAT SELECT -->
+        <div class="step-panel" id="panel2">
+          <div class="screen-label">
+            <div class="screen-bar"></div>
+            <div class="screen-txt">Màn Hình</div>
+          </div>
+          <div class="seat-grid-container">
+            <div class="seat-grid" id="seatGrid"></div>
+          </div>
+          <div class="legend">
+            <div class="leg-item"><div class="leg-box a"></div>Còn Trống</div>
+            <div class="leg-item"><div class="leg-box s"></div>Đã Chọn</div>
+            <div class="leg-item"><div class="leg-box b"></div>Đã Đặt</div>
+            <div class="leg-item"><div class="leg-box v"></div>VIP (+30k)</div>
+          </div>
+          <div class="selected-seats-info">
+            <div class="sel-row">
+              <span class="sel-label">Ghế đã chọn:</span>
+              <span class="sel-val" id="selSeatsDisplay">Chưa chọn</span>
+            </div>
+            <div style="margin:8px 0;border-top:1px solid var(--border2)"></div>
+            <div class="sel-row">
+              <span class="sel-label">Tổng tiền vé tạm tính:</span>
+              <span class="sel-val" style="color:var(--gold)" id="selTotal">0đ</span>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-back" onclick="goStep(1)">← Quay Lại</button>
+            <button class="btn-next" id="btn2" onclick="goStep(3)" disabled>Tiếp Theo →</button>
+          </div>
+        </div>
+
+        <!-- PANEL 3 - CHECKOUT -->
+        <div class="step-panel" id="panel3">
+          <div class="checkout-grid">
+            <form class="order-form" id="checkoutForm" onsubmit="event.preventDefault(); submitPayment();">
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px">Thông Tin Liên Hệ</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="inp-name">Họ Tên *</label>
+                  <input type="text" id="inp-name" required placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                  <label for="inp-phone">Số Điện Thoại *</label>
+                  <input type="tel" id="inp-phone" required placeholder="0912 345 678" pattern="(\+84|0)\d{9,10}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inp-email">Email *</label>
+                <input type="email" id="inp-email" required placeholder="email@example.com">
+              </div>
+              <div style="font-size:14px;font-weight:700;margin:4px 0 8px">Combo Bắp Nước Ưu Đãi</div>
+              <div class="combo-opts">
+                <div class="combo-card" id="combo0" onclick="selectCombo(0, 'Không Combo', 0)">
+                  <div class="combo-icon">❌</div>
+                  <div class="combo-name">Không Combo</div>
+                  <div class="combo-price">+0đ</div>
+                </div>
+                <div class="combo-card active" id="combo1" onclick="selectCombo(1, 'Combo 1 (1 bắp + 1 nước)', 45000)">
+                  <div class="combo-icon">🍿</div>
+                  <div class="combo-name">Combo 1</div>
+                  <div class="combo-price">+45.000đ</div>
+                </div>
+                <div class="combo-card" id="combo2" onclick="selectCombo(2, 'Combo 2 (2 bắp + 2 nước)', 80000)">
+                  <div class="combo-icon">🍿🥤</div>
+                  <div class="combo-name">Combo 2</div>
+                  <div class="combo-price">+80.000đ</div>
+                </div>
+                <div class="combo-card" id="combo3" onclick="selectCombo(3, 'Combo VIP (2 bắp lớn + 2 nước + 1 hotdog)', 120000)">
+                  <div class="combo-icon">⭐</div>
+                  <div class="combo-name">Combo VIP</div>
+                  <div class="combo-price">+120.000đ</div>
+                </div>
+              </div>
+              <div style="font-size:14px;font-weight:700;margin:4px 0 8px">Phương Thức Thanh Toán</div>
+              <div class="pay-methods" id="payMethodsContainer">
+                <div class="pay-btn active" onclick="selectPaymentMethod(this, 'Thẻ Tín Dụng')">💳 Thẻ</div>
+                <div class="pay-btn" onclick="selectPaymentMethod(this, 'Ví MoMo')">📱 MoMo</div>
+                <div class="pay-btn" onclick="selectPaymentMethod(this, 'Chuyển Khoản')">🏦 Banking</div>
+                <div class="pay-btn" onclick="selectPaymentMethod(this, 'Tiền Mặt Tại Quầy')">💵 Tiền Mặt</div>
+              </div>
+            </form>
+
+            <div class="order-summary">
+              <div class="os-title">Tóm Tắt Đơn Hàng</div>
+              <div class="os-movie">
+                <div class="os-poster"><img id="osPosterImg" src="" alt="Poster thu nhỏ" onerror="this.style.display='none'"></div>
+                <div>
+                  <div class="os-movie-title" id="osTitleText"></div>
+                  <div class="os-movie-meta" id="osMetaText"></div>
+                </div>
+              </div>
+              <div class="os-row"><span class="l">Ghế đã chọn</span><span class="r" id="osSeats">—</span></div>
+              <div class="os-row"><span class="l">Hệ thống rạp</span><span class="r" id="osCinemaName">—</span></div>
+              <div class="os-row"><span class="l">Phòng chiếu</span><span class="r" id="osHallName">—</span></div>
+              <div class="os-row"><span class="l">Suất chiếu</span><span class="r" id="osSessionTime">—</span></div>
+              <div class="os-divider"></div>
+              <div class="os-row"><span class="l">Tiền vé</span><span class="r" id="osTicketPrice">—</span></div>
+              <div class="os-row"><span class="l">Combo đã chọn</span><span class="r" id="osCombo">+0đ</span></div>
+              <div class="os-row"><span class="l">Phí dịch vụ (5%)</span><span class="r" id="osFee">—</span></div>
+              <div class="os-divider"></div>
+              <div class="os-total"><span>Tổng Thanh Toán</span><span id="osGrand">—</span></div>
+              <button class="btn-pay" type="button" onclick="submitPayment()">Xác Nhận & Thanh Toán 💳</button>
+            </div>
+          </div>
+          <div class="step-nav" style="grid-column:1/-1">
+            <button class="btn-back" type="button" onclick="goStep(2)">← Quay Lại</button>
+          </div>
+        </div>
+
+        <!-- PANEL 4 - SUCCESS TICKET -->
+        <div class="step-panel" id="panel4">
+          <div class="success-panel">
+            <div class="confetti">🎉</div>
+            <div class="success-title">Đặt Vé Thành Công!</div>
+            <div class="success-sub">Vé điện tử đã được lưu vào tài khoản và gửi đến email của bạn.</div>
+            
+            <!-- Real ticket design for download -->
+            <div class="ticket-card" id="ticketCardElement">
+              <div class="ticket-top">
+                <div class="ticket-logo">PHIM<span style="color:#fff">HAY</span></div>
+                <div class="ticket-movie" id="tkMovie"></div>
+                <div class="ticket-sub" id="tkSub"></div>
+              </div>
+              <div class="ticket-tear"><div class="ticket-tear-line"></div></div>
+              <div class="ticket-bot">
+                <div class="ticket-info-grid">
+                  <div class="ti"><div class="ti-l">Rạp Chiếu</div><div class="ti-v" id="tkCinema"></div></div>
+                  <div class="ti"><div class="ti-l">Phòng</div><div class="ti-v" id="tkHall"></div></div>
+                  <div class="ti"><div class="ti-l">Ngày Chiếu</div><div class="ti-v" id="tkDate"></div></div>
+                  <div class="ti"><div class="ti-l">Suất Chiếu</div><div class="ti-v" id="tkTime"></div></div>
+                </div>
+                <div class="ticket-seats-display">
+                  <div class="ti-l" style="margin-bottom:6px">Ghế Đã Chọn</div>
+                  <div class="ti-v" id="tkSeats" style="color:var(--gold)"></div>
+                </div>
+                
+                <!-- HTML5 Canvas for Barcode -->
+                <div class="barcode-container">
+                  <canvas id="barcodeCanvas" width="300" height="60"></canvas>
+                </div>
+                <div class="ticket-id" id="tkId"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:14px;justify-content:center">
+              <button class="btn-primary" onclick="closeModal()">🏠 Về Trang Chủ</button>
+              <button class="btn-secondary" onclick="downloadTicketImage()">⬇ Tải Vé (PNG)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAILER MODAL -->
+  <div class="modal-bg" id="trailerModal" onclick="closeTrailerModal()">
+    <div class="trailer-container" onclick="event.stopPropagation()">
+      <button class="trailer-close" onclick="closeTrailerModal()">✕</button>
+      <div class="video-wrapper">
+        <iframe id="trailerPlayer" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN/REGISTER MODAL -->
+  <div class="modal-bg" id="loginModal" onclick="closeLoginModal()">
+    <div class="auth-modal" onclick="event.stopPropagation()">
+      <button class="auth-close" onclick="closeLoginModal()">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Đăng Nhập</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Đăng Ký</button>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form show" onsubmit="handleAuth(event, 'login')">
+        <div class="form-group">
+          <label for="login-email">Email hoặc Số điện thoại</label>
+          <input type="text" id="login-email" required placeholder="name@domain.com hoặc 0912...">
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Mật Khẩu</label>
+          <input type="password" id="login-pass" required placeholder="••••••••">
+        </div>
+        <div class="forgot-pass"><a href="#" onclick="alert('Tính năng khôi phục mật khẩu đang phát triển.')">Quên mật khẩu?</a></div>
+        <button class="btn-login" style="width:100%; padding:14px; font-size:14px; margin-top:10px;" type="submit">Đăng Nhập Ngay</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" onsubmit="handleAuth(event, 'register')">
+        <div class="form-group">
+          <label for="reg-name">Tên hiển thị</label>
+          <input type="text" id="reg-name" required placeholder="Nguyễn Văn A">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email hoặc Số điện thoại</label>
+          <input type="text" id="reg-email" required placeholder="name@domain.com hoặc 0912...">
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Mật khẩu</label>
+          <input type="password" id="reg-pass" required placeholder="Tối thiểu 6 ký tự" minlength="6">
+        </div>
+        <button class="btn-login" style="width:100%; padding:14px; font-size:14px; margin-top:10px;" type="submit">Đăng Ký Tài Khoản</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIP REGISTRATION MODAL -->
+  <div class="modal-bg" id="vipModal" onclick="closeVipModal()">
+    <div class="vip-modal" onclick="event.stopPropagation()">
+      <button class="vip-close" onclick="closeVipModal()">✕</button>
+      <div class="vip-header">
+        <div class="vip-badge-icon">👑</div>
+        <h2>Đăng Ký Thành Viên VIP</h2>
+        <p>Gia nhập câu lạc bộ PhimHay Elite để nhận các đặc quyền không giới hạn</p>
+      </div>
+      <div class="vip-benefits">
+        <div class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <div>
+            <strong>Giảm giá 30% vé xem phim:</strong> Áp dụng cho mọi suất chiếu (bao gồm cả phòng IMAX & 4DX).
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <div>
+            <strong>Đặt chỗ ưu tiên:</strong> Giữ vị trí ngồi trung tâm đẹp nhất trước giờ mở bán thông thường.
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <div>
+            <strong>Combo miễn phí:</strong> Tặng 1 Combo nước ngọt và bắp lớn hàng tháng.
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <div>
+            <strong>Hủy vé linh hoạt:</strong> Cho phép hoàn hủy vé trước giờ chiếu 1 tiếng không mất phí.
+          </div>
+        </div>
+      </div>
+      <div class="vip-price-tag">
+        <span class="amount">79.000đ</span>
+        <span class="period">/tháng</span>
+      </div>
+      <form id="vipForm" onsubmit="handleVipSignUp(event)">
+        <div class="form-group">
+          <label for="vip-phone">Số điện thoại liên kết</label>
+          <input type="tel" id="vip-phone" required placeholder="Số điện thoại của bạn" pattern="(\+84|0)\d{9,10}">
+        </div>
+        <div class="form-group">
+          <label for="vip-pay">Phương thức thanh toán</label>
+          <select id="vip-pay">
+            <option value="momo">Ví điện tử MoMo</option>
+            <option value="card">Thẻ Visa/Mastercard (Tự động gia hạn)</option>
+            <option value="banking">Chuyển khoản Ngân hàng (12 tháng)</option>
+          </select>
+        </div>
+        <button class="btn-pay-vip" type="submit">Đăng Ký Ngay - Chỉ 79k/tháng 👑</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
